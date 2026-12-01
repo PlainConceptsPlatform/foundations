@@ -1,5 +1,41 @@
 # @plainconceptsplatform/ui-components
 
+## 1.14.0
+
+### Minor Changes
+
+- New components for user pages that opt in to the expressive tier (ui-theme 1.6.1 or later): `PageHeader`, `HeroBand`, `ProgressRing`, `FilterChips`, `Timeline` and `InteractiveCard`, each on its own sub-path, for example `import { HeroBand } from "@plainconceptsplatform/ui-components/hero-band"`.
+- `Progress` takes `tone` (`default`, `identity`, `success`) and `marker` with `markerLabel`, which draws a threshold mark on the bar. With `tone` set, the bar fills once on mount.
+- `AvatarGroupSlot` draws an empty, dashed seat in an `AvatarGroup`, for free places.
+
+  Migration notes: none are required. Without `tone` and `marker`, `Progress` renders as before. The new components need ui-theme 1.6.1 for their tokens.
+
+## 1.13.0
+
+### Minor Changes
+
+- The package now publishes the themed shadcn/ui components, one sub-path per component, for example `import { Slider } from "@plainconceptsplatform/ui-components/slider"`. These are the same 59 components that the docs site previews, with `toaster` and `use-toast` as extra sub-paths for the Radix toast. Before, apps copied each component from shadcn, and agents searched the docs site for components that the package did not export.
+- `Slider` uses `bg-background` for the thumb, so the thumb follows dark mode. The shadcn source uses `bg-white`.
+- `radix-ui` and `lucide-react` are new peer dependencies. `cmdk`, `vaul`, `embla-carousel-react`, `react-day-picker`, `recharts`, `input-otp`, `react-resizable-panels`, `@radix-ui/react-toast` and `@shadcn/react` are optional peer dependencies. Install one only if you import the component that needs it.
+
+  Migration notes: none are required. Copies in an app's `shared/ui` keep working. To move to the package, change the import from `@/shared/ui/<name>` to `@plainconceptsplatform/ui-components/<name>` and delete the copy. Keep a copy only when the app changed it. Tailwind must scan the package `dist`, as for the other components.
+
+## 1.12.0
+
+### Minor Changes
+
+- `DataTable` sorts from the column headers in the same way as the Capacity tool. Every sortable header now shows an arrow. The arrow is muted while the column is not sorted. While the column sorts, the arrow is in the primary color and points up for ascending and down for descending. Before, an unsorted column showed no icon at all, so nothing told the user that the header was clickable.
+
+- `DataTable` can sort on the server. Three new props control this. `sort` and `onSortChange` let the page keep the sort state, and `manualSorting` tells the table that the rows arrive sorted, so the table does not reorder them. With `manualSorting`, a column is sortable only when it has `sortable: true`, because the API decides which fields it can sort. A click cycles ascending, descending and off, and `onSortChange` receives `null` for off. Use this for paged lists instead of a "Sort by" select above the table. Without `manualSorting` the table sorts on the client as before.
+
+- `IconArrowsSort` is now optional and deprecated, because the table no longer renders it. Migration notes: none are required. To match the Capacity look, pass a plain up arrow as `IconSortAscending` and a plain down arrow as `IconSortDescending` (for example Tabler `IconArrowNarrowUp` and `IconArrowNarrowDown`, or Lucide `ArrowUp` and `ArrowDown`).
+
+## 1.11.0
+
+### Minor Changes
+
+- New `cookie-consent` sub-path for the public Platform sites that load Google Tag Manager. `consentHeadScript(gtmId)` is the one inline script for `<head>`: it sets Google Consent Mode v2 defaults with analytics and advertising storage denied, re-applies a choice the visitor made on an earlier visit, and loads the container with the standard GTM snippet. `<CookieConsent />` is the banner, with Accept and Reject of equal weight and an optional `policyHref`; it shows until the visitor chooses and again whenever `openCookieSettings()` is called, so a "Cookie settings" link can reopen it. `gtmNoScriptSrc(gtmId)` gives the standard `<noscript>` iframe URL. GTM still loads before consent, but no tag that needs storage fires until the visitor accepts. The choice is kept in localStorage under `pc-cookie-consent`.
+
 ## 1.9.0
 
 ### Minor Changes

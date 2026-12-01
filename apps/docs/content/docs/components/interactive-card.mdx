@@ -1,0 +1,87 @@
+---
+title: "InteractiveCard"
+description: "A card that is a link or a button: it lifts on hover, presses on click and rises in on mount."
+---
+
+import { InteractiveCardDemo } from "@/components/previews/interactive-card-demo"
+
+<ComponentPreview block>
+  <InteractiveCardDemo />
+</ComponentPreview>
+
+## When to use
+
+Use it for each item of a catalogue that a person opens (a path, a group). For a card that only shows information, use `Card`.
+
+## Platform notes
+
+It belongs on user pages that opt in with `data-surface="expressive"`; admin and data-dense pages keep the flat look. Use `asChild` with an `a` or a `button` so the whole card is one target. Pass `index` in a list to stagger the rise-in (capped at the sixth item). The lift is the only shadow in the system: `shadow-lift` on a pseudo-element whose opacity transitions, so no box-shadow is animated. It uses `rounded-card` (18px).
+
+## Install
+
+```bash
+pnpm add @plainconceptsplatform/ui-components
+```
+
+Import from the sub-path: `@plainconceptsplatform/ui-components/interactive-card`.
+
+## Code
+
+```tsx
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupSlot,
+} from "@plainconceptsplatform/ui-components/avatar";
+import { InteractiveCard } from "@plainconceptsplatform/ui-components/interactive-card";
+import { Progress } from "@plainconceptsplatform/ui-components/progress";
+
+const paths = [
+  { level: "1", name: "Prompting", done: 100 },
+  { level: "2", name: "Infrastructure", done: 60 },
+  { level: "3", name: "Autonomous workflows", done: 0 },
+];
+
+export function InteractiveCardDemo() {
+  return (
+    <div
+      data-surface="expressive"
+      data-identity="violet"
+      className="grid gap-5 rounded-lg p-6 sm:grid-cols-3"
+    >
+      {paths.map((path, i) => (
+        <InteractiveCard key={path.name} asChild index={i}>
+          <a href="#paths" className="overflow-hidden">
+            <div className="flex h-24 items-end bg-identity-tint px-4 text-identity-ink">
+              <span className="text-6xl leading-none font-bold tracking-tight">{path.level}</span>
+            </div>
+            <div className="flex flex-col gap-3 p-4">
+              <span className="text-lg font-semibold">{path.name}</span>
+              <Progress
+                tone="identity"
+                value={path.done}
+                marker={70}
+                markerLabel="Role needs 70%"
+              />
+              <AvatarGroup>
+                <Avatar>
+                  <AvatarFallback>AL</AvatarFallback>
+                </Avatar>
+                <Avatar>
+                  <AvatarFallback>GH</AvatarFallback>
+                </Avatar>
+                <AvatarGroupSlot />
+              </AvatarGroup>
+            </div>
+          </a>
+        </InteractiveCard>
+      ))}
+    </div>
+  );
+}
+```
+
+## Full API
+
+[`packages/ui-components` README](https://github.com/PlainConceptsPlatform/Foundations/blob/main/packages/ui-components/README.md)

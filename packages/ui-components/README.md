@@ -1,8 +1,11 @@
 # @plainconceptsplatform/ui-components
 
-Shared React components for Platform frontend apps. These are **custom** foundation components (not from shadcn) that are useful across multiple apps.
+Shared React components for Platform frontend apps: the themed shadcn/ui components and the custom Platform components.
 
 ## What it contains
+
+- The shadcn/ui components, one sub-path per component, with the fixes the theme needs. Import them directly, for example `import { Slider } from "@plainconceptsplatform/ui-components/slider"`. The sub-path is the shadcn name in kebab-case (`dropdown-menu`, `alert-dialog`). The Radix toast is `toast`, `toaster` and `use-toast`. Copy a component into your app's `shared/ui` only when you must change it.
+  - Install `radix-ui` and `lucide-react` with the package. Some components need one more library, which is an optional peer dependency. Install it only if you import that component: `command` needs `cmdk`, `drawer` needs `vaul`, `carousel` needs `embla-carousel-react`, `calendar` needs `react-day-picker`, `chart` needs `recharts`, `input-otp` needs `input-otp`, `resizable` needs `react-resizable-panels`, `toast` needs `@radix-ui/react-toast`, and `message-scroller` needs `@shadcn/react`.
 
 - `PlainLogo`: responsive brand logo that uses CSS container queries (no JavaScript) to show the biggest mark that fits its parent. Text follows `currentColor` (adapts to light/dark); the brand mark stays blue.
 - `DataTable`: generic table with click-to-sort, drag-to-group, and column reorder/show-hide. It owns the logic and DOM structure and takes *slots* for every piece of UI that varies between apps (your Button, Table, icons, and translated strings), so it carries no shadcn, i18n, or icon dependency of its own.
@@ -50,6 +53,31 @@ The logo fills its parent and swaps: icon under ~190px, wordmark up to ~460px, f
 | `Tour` | `@plainconceptsplatform/ui-components/tour` | One-time guided tour that spotlights `data-tour` anchors, with themed popover, progress and `requestTour(id)` to retake it |
 | `FeatureFlagsAdmin`, `FeatureProvider`, `useFeature`, `FeatureGate`, `FeatureGuard` | `@plainconceptsplatform/ui-components/feature-flags` | Section feature flags: the provider and hooks that fail closed, a gate and a not-found route guard, and the administration table. No fetching and no i18n: the app passes the list, its not-found page and every string |
 | `SegmentedControl` | `@plainconceptsplatform/ui-components/segmented-control` | Controlled one-of-N segmented selector with icon or text options, generic over your value union |
+
+### Sort a `DataTable` on the server
+
+If the list is paged, sort on the server. Keep the sort in the page, send it with the page request, and tell the table that the rows arrive sorted. Set `sortable: true` on each column that the API can sort. The header arrows are the only sort control, so do not add a "Sort by" select above the table.
+
+```tsx
+const [sort, setSort] = useState<SortState | null>({ by: "name", order: "asc" });
+const projects = useQuery({
+  queryKey: ["projects", page, sort],
+  queryFn: () => api.listProjects({ page, sortBy: sort?.by, sortOrder: sort?.order }),
+});
+
+<DataTable
+  tableId="projects"
+  rows={projects.data?.items ?? []}
+  rowKey={(p) => p.id}
+  columns={[{ key: "name", label: "Name", render: (p) => p.name, sortable: true }]}
+  manualSorting
+  sort={sort}
+  onSortChange={(next) => {
+    setSort(next);
+    setPage(1);
+  }}
+/>;
+```
 
 `DataTable`, `Tour` and the feature flag pieces are client components with hooks, so they are available only from their sub-paths — importing them from the package root would break Next.js server components.
 

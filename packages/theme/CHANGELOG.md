@@ -1,5 +1,24 @@
 # @plainconceptsplatform/ui-theme
 
+## 1.6.1
+
+### Patch Changes
+
+- First published version of the 1.6.0 changes below. 1.6.0 was never published, because its release build failed on docs pages whose previews landed in the next commit.
+
+## 1.6.0
+
+### Minor Changes
+
+- Add the expressive tier for user pages. A page container with `data-surface="expressive"` gets a `#f7f8fb` page and white cards in light mode. Outside that scope nothing changes.
+- Add the identity palette: eight hues (`violet`, `blue`, `pink`, `teal`, `sky`, `amber`, `green`, `orange`), each with a solid, a tint and an ink, for light and dark. Set `data-identity="<hue>"` on an element and use `bg-identity`, `bg-identity-tint`, `text-identity-ink` and `text-identity-on-solid` inside it. Every pair clears 4.5:1. Without `data-identity`, the identity is the brand blue.
+- Add the inverse surface (`bg-inverse`, `text-inverse-foreground`, `text-inverse-muted-foreground`, `inverse-track`, `inverse-border`) for the one dark focal band of a user page.
+- Add the `rounded-card` (18px) and `rounded-band` (24px) radii. `rounded-2xl` and `rounded-3xl` keep their Tailwind values.
+- Add motion tokens: the `ease-emphasized` easing, `--duration-press`, `--duration-hover`, `--duration-enter`, `--duration-fill`, and the `animate-rise` (staggered with `--stagger`), `animate-fill` and `animate-ring` animations. The global reduced-motion rule covers them.
+- Add `shadow-lift`, the only real shadow, for an interactive card on hover. The rest of the shadow scale stays transparent.
+
+  Visual change: none for pages that do not opt in.
+
 ## 1.4.0
 
 ### Minor Changes
