@@ -1,6 +1,6 @@
 {
   "name": "@plainconceptsplatform/ui-components",
-  "version": "1.13.0",
+  "version": "1.14.0",
   "description": "Shared React components for Platform frontend apps: the Platform components and the themed shadcn/ui set.",
   "type": "module",
   "license": "MIT",
@@ -10,6 +10,11 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "default": "./src/index.ts"
+    },
+    "./filter-chips": {
+      "types": "./dist/filter-chips/filter-chips.d.ts",
+      "import": "./dist/filter-chips/filter-chips.js",
+      "default": "./src/filter-chips/filter-chips.tsx"
     },
     "./plain-logo": {
       "types": "./dist/plain-logo/plain-logo.d.ts",
@@ -181,6 +186,11 @@
       "import": "./dist/field/field.js",
       "default": "./src/field/field.tsx"
     },
+    "./hero-band": {
+      "types": "./dist/hero-band/hero-band.d.ts",
+      "import": "./dist/hero-band/hero-band.js",
+      "default": "./src/hero-band/hero-band.tsx"
+    },
     "./hover-card": {
       "types": "./dist/hover-card/hover-card.d.ts",
       "import": "./dist/hover-card/hover-card.js",
@@ -200,6 +210,11 @@
       "types": "./dist/input-otp/input-otp.d.ts",
       "import": "./dist/input-otp/input-otp.js",
       "default": "./src/input-otp/input-otp.tsx"
+    },
+    "./interactive-card": {
+      "types": "./dist/interactive-card/interactive-card.d.ts",
+      "import": "./dist/interactive-card/interactive-card.js",
+      "default": "./src/interactive-card/interactive-card.tsx"
     },
     "./item": {
       "types": "./dist/item/item.d.ts",
@@ -246,6 +261,11 @@
       "import": "./dist/navigation-menu/navigation-menu.js",
       "default": "./src/navigation-menu/navigation-menu.tsx"
     },
+    "./page-header": {
+      "types": "./dist/page-header/page-header.d.ts",
+      "import": "./dist/page-header/page-header.js",
+      "default": "./src/page-header/page-header.tsx"
+    },
     "./pagination": {
       "types": "./dist/pagination/pagination.d.ts",
       "import": "./dist/pagination/pagination.js",
@@ -260,6 +280,11 @@
       "types": "./dist/progress/progress.d.ts",
       "import": "./dist/progress/progress.js",
       "default": "./src/progress/progress.tsx"
+    },
+    "./progress-ring": {
+      "types": "./dist/progress-ring/progress-ring.d.ts",
+      "import": "./dist/progress-ring/progress-ring.js",
+      "default": "./src/progress-ring/progress-ring.tsx"
     },
     "./radio-group": {
       "types": "./dist/radio-group/radio-group.d.ts",
@@ -330,6 +355,11 @@
       "types": "./dist/textarea/textarea.d.ts",
       "import": "./dist/textarea/textarea.js",
       "default": "./src/textarea/textarea.tsx"
+    },
+    "./timeline": {
+      "types": "./dist/timeline/timeline.d.ts",
+      "import": "./dist/timeline/timeline.js",
+      "default": "./src/timeline/timeline.tsx"
     },
     "./toast": {
       "types": "./dist/toast/toast.d.ts",

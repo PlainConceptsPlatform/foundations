@@ -11,6 +11,7 @@ const platform = [
   "feature-flags",
   "lib",
   "plain-logo",
+  "progress-ring",
   "segmented-control",
   "tour",
 ];
