@@ -1,5 +1,15 @@
 # @plainconceptsplatform/ui-components
 
+## 1.14.0
+
+### Minor Changes
+
+- New components for user pages that opt in to the expressive tier (ui-theme 1.6.0 or later): `PageHeader`, `HeroBand`, `ProgressRing`, `FilterChips`, `Timeline` and `InteractiveCard`, each on its own sub-path, for example `import { HeroBand } from "@plainconceptsplatform/ui-components/hero-band"`.
+- `Progress` takes `tone` (`default`, `identity`, `success`) and `marker` with `markerLabel`, which draws a threshold mark on the bar. With `tone` set, the bar fills once on mount.
+- `AvatarGroupSlot` draws an empty, dashed seat in an `AvatarGroup`, for free places.
+
+  Migration notes: none are required. Without `tone` and `marker`, `Progress` renders as before. The new components need ui-theme 1.6.0 for their tokens.
+
 ## 1.13.0
 
 ### Minor Changes

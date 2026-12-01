@@ -560,6 +560,84 @@ export const COMPONENTS = {
     platformNotes:
       "Scrolling only happens if the area has a resolved height (`h-60` in the demo); hand it a percentage or `auto` and it quietly stops clipping. The thumb is `bg-border` on a transparent track, deliberately quiet, so do not make it the only cue that more content exists: leave a row partly visible at the fold. The viewport itself is focusable and shows the `ring` outline, so keep it keyboard reachable instead of setting `tabIndex={-1}`. The mandatory states live around it: `Skeleton` rows while data loads and an `Empty` block when there is nothing, otherwise an empty scroll box reads as a bug.",
   },
+  "page-header": {
+    title: "PageHeader",
+    description:
+      "The top of a user page: a large title, a one-line subtitle and at most one primary action.",
+    demo: "PageHeaderDemo",
+    block: true,
+    source: "package",
+    group: "platform",
+    whenToUse:
+      "Use it once per page, at the top, on every user page. The subtitle says in one sentence what the person can do here. Put a single primary action or a search field in `PageHeaderActions`; secondary actions belong next to the content they act on.",
+    platformNotes:
+      'It belongs on user pages that opt in with `data-surface="expressive"`; admin and data-dense pages keep the flat look. The title is an `h1` at 34px, bold, with tight tracking, so the page has one clear entry point. Title and subtitle are user-facing text: react-i18next keys, never literals in JSX.',
+  },
+  "hero-band": {
+    title: "HeroBand",
+    description:
+      "The one focal block of a user page: what the person should continue, with a single action.",
+    demo: "HeroBandDemo",
+    block: true,
+    source: "package",
+    group: "platform",
+    whenToUse:
+      "Use one hero band per page, at most, for the thing the person should do next (continue a path, open their group) or for the identity of a detail page. Do not use it as a banner for announcements or as a decoration.",
+    platformNotes:
+      'It belongs on user pages that opt in with `data-surface="expressive"`; admin and data-dense pages keep the flat look. `tone="inverse"` paints the dark inverse surface; `tone="identity"` paints the solid colour of the nearest `data-identity`, for the detail page of that entity. Keep one action in it and put a `ProgressRing` in `HeroBandAside` when there is progress to show. `HeroBandWatermark` takes a short numeral or letter and is hidden from assistive technology.',
+  },
+  "progress-ring": {
+    title: "ProgressRing",
+    description:
+      "A circular progress indicator with the percentage in the middle, for a person's own progress.",
+    demo: "ProgressRingDemo",
+    block: true,
+    source: "package",
+    group: "platform",
+    whenToUse:
+      "Use a ring for one headline progress value (a path, a goal), usually inside a `HeroBand`. Use `Progress` for progress in a list or on a card.",
+    platformNotes:
+      'It belongs on user pages that opt in with `data-surface="expressive"`; admin and data-dense pages keep the flat look. The indicator uses the identity colour of the nearest `data-identity`, and the brand when there is none; the label inherits the text colour, so it works on the inverse band. It fills once on mount (`animate-ring`) and the theme stops that under reduced motion. `label` is required and becomes the accessible name.',
+  },
+  "filter-chips": {
+    title: "FilterChips",
+    description:
+      "A row of pill toggles that filter a catalogue, each with an optional identity dot.",
+    demo: "FilterChipsDemo",
+    block: true,
+    source: "package",
+    group: "platform",
+    whenToUse:
+      "Use chips above a catalogue (paths, groups, people) when the filter has a few options that are worth seeing at once. For long lists or several filters, use a select or a combobox.",
+    platformNotes:
+      'It belongs on user pages that opt in with `data-surface="expressive"`; admin and data-dense pages keep the flat look. It is a Radix toggle group, so it has roving focus and `aria-pressed`; give the group an `aria-label`. Pass `identity` (`violet`, `blue`, `pink`, `teal`, `sky`, `amber`, `green`, `orange`) to show the entity\'s colour as the dot. The selected chip is solid dark. Every chip is at least 44px high.',
+  },
+  timeline: {
+    title: "Timeline",
+    description:
+      "A vertical list of steps that shows which are done, which one is current and which are next.",
+    demo: "TimelineDemo",
+    block: true,
+    source: "package",
+    group: "platform",
+    whenToUse:
+      "Use it for an ordered path a person works through (the steps of a learning path, the stages of an onboarding). For navigation between peer sections, use `Tabs`.",
+    platformNotes:
+      'It belongs on user pages that opt in with `data-surface="expressive"`; admin and data-dense pages keep the flat look. Each `TimelineItem` takes `status`: `done` shows a check on the success colour, `current` the identity colour with a halo and `aria-current="step"`, `upcoming` an outline. Pass the step number as `marker`, and `last` on the final item so the rail stops. Expand only the current step\'s content.',
+  },
+  "interactive-card": {
+    title: "InteractiveCard",
+    description:
+      "A card that is a link or a button: it lifts on hover, presses on click and rises in on mount.",
+    demo: "InteractiveCardDemo",
+    block: true,
+    source: "package",
+    group: "platform",
+    whenToUse:
+      "Use it for each item of a catalogue that a person opens (a path, a group). For a card that only shows information, use `Card`.",
+    platformNotes:
+      'It belongs on user pages that opt in with `data-surface="expressive"`; admin and data-dense pages keep the flat look. Use `asChild` with an `a` or a `button` so the whole card is one target. Pass `index` in a list to stagger the rise-in (capped at the sixth item). The lift is the only shadow in the system: `shadow-lift` on a pseudo-element whose opacity transitions, so no box-shadow is animated. It uses `rounded-card` (18px).',
+  },
   "segmented-control": {
     title: "SegmentedControl",
     description:
