@@ -55,7 +55,7 @@ Edit tokens in `packages/theme/src/theme.css`, the single source of truth. Bump 
 
 Two rules the theme enforces rather than documents, so do not fight them:
 
-- **No shadows.** The whole Tailwind shadow scale is overridden to a transparent value. `shadow-*` classes on vendored shadcn components compile and paint nothing, which is why upstream component source can be copied in unmodified. Elevation is `border` plus `bg-card`.
+- **No shadows.** The whole Tailwind shadow scale is overridden to a transparent value. `shadow-*` classes on vendored shadcn components compile and paint nothing, which is why upstream component source can be copied in unmodified. Elevation is `border` plus `bg-card`. The one exception is `shadow-lift`, used only by `InteractiveCard` on user pages that opt in to the expressive tier (see `ai/DESIGN.md`).
 - **Reduced motion** is honoured globally in `base.css`. Do not re-implement it per component.
 
 ## Releasing

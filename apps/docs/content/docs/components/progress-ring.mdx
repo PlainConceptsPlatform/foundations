@@ -1,0 +1,50 @@
+---
+title: "ProgressRing"
+description: "A circular progress indicator with the percentage in the middle, for a person's own progress."
+---
+
+import { ProgressRingDemo } from "@/components/previews/progress-ring-demo"
+
+<ComponentPreview block>
+  <ProgressRingDemo />
+</ComponentPreview>
+
+## When to use
+
+Use a ring for one headline progress value (a path, a goal), usually inside a `HeroBand`. Use `Progress` for progress in a list or on a card.
+
+## Platform notes
+
+It belongs on user pages that opt in with `data-surface="expressive"`; admin and data-dense pages keep the flat look. The indicator uses the identity colour of the nearest `data-identity`, and the brand when there is none; the label inherits the text colour, so it works on the inverse band. It fills once on mount (`animate-ring`) and the theme stops that under reduced motion. `label` is required and becomes the accessible name.
+
+## Install
+
+```bash
+pnpm add @plainconceptsplatform/ui-components
+```
+
+Import from the sub-path: `@plainconceptsplatform/ui-components/progress-ring`.
+
+## Code
+
+```tsx
+import { ProgressRing } from "@plainconceptsplatform/ui-components/progress-ring";
+
+export function ProgressRingDemo() {
+  return (
+    <div data-surface="expressive" className="flex flex-wrap items-center gap-6 rounded-lg p-6">
+      <ProgressRing value={25} label="25 percent done" />
+      <div data-identity="violet">
+        <ProgressRing value={60} label="60 percent done" />
+      </div>
+      <div data-identity="green">
+        <ProgressRing value={100} size={112} thickness={10} label="Done" />
+      </div>
+    </div>
+  );
+}
+```
+
+## Full API
+
+[`packages/ui-components` README](https://github.com/PlainConceptsPlatform/Foundations/blob/main/packages/ui-components/README.md)

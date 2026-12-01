@@ -1,0 +1,67 @@
+---
+title: "FilterChips"
+description: "A row of pill toggles that filter a catalogue, each with an optional identity dot."
+---
+
+import { FilterChipsDemo } from "@/components/previews/filter-chips-demo"
+
+<ComponentPreview block>
+  <FilterChipsDemo />
+</ComponentPreview>
+
+## When to use
+
+Use chips above a catalogue (paths, groups, people) when the filter has a few options that are worth seeing at once. For long lists or several filters, use a select or a combobox.
+
+## Platform notes
+
+It belongs on user pages that opt in with `data-surface="expressive"`; admin and data-dense pages keep the flat look. It is a Radix toggle group, so it has roving focus and `aria-pressed`; give the group an `aria-label`. Pass `identity` (`violet`, `blue`, `pink`, `teal`, `sky`, `amber`, `green`, `orange`) to show the entity's colour as the dot. The selected chip is solid dark. Every chip is at least 44px high.
+
+## Install
+
+```bash
+pnpm add @plainconceptsplatform/ui-components
+```
+
+Import from the sub-path: `@plainconceptsplatform/ui-components/filter-chips`.
+
+## Code
+
+```tsx
+"use client";
+
+import { FilterChip, FilterChips } from "@plainconceptsplatform/ui-components/filter-chips";
+import { useState } from "react";
+
+const categories = [
+  { value: "ai", label: "AI Engineering", identity: "violet" },
+  { value: "backend", label: "Backend", identity: "blue" },
+  { value: "frontend", label: "Frontend", identity: "pink" },
+  { value: "devops", label: "DevOps", identity: "teal" },
+];
+
+export function FilterChipsDemo() {
+  const [value, setValue] = useState("all");
+  return (
+    <div data-surface="expressive" className="rounded-lg p-6">
+      <FilterChips
+        type="single"
+        aria-label="Category"
+        value={value}
+        onValueChange={(next) => setValue(next || "all")}
+      >
+        <FilterChip value="all">All</FilterChip>
+        {categories.map((c) => (
+          <FilterChip key={c.value} value={c.value} identity={c.identity}>
+            {c.label}
+          </FilterChip>
+        ))}
+      </FilterChips>
+    </div>
+  );
+}
+```
+
+## Full API
+
+[`packages/ui-components` README](https://github.com/PlainConceptsPlatform/Foundations/blob/main/packages/ui-components/README.md)

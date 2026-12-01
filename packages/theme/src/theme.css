@@ -275,3 +275,203 @@
   --text-shadow-md: 0 0 #0000;
   --text-shadow-lg: 0 0 #0000;
 }
+
+/* 5. Expressive surfaces ----------------------------------------------------- */
+/* User-facing pages (a person's own progress, catalogues, groups) opt in with
+ * data-surface="expressive" on their page container. Admin and data-dense pages
+ * do not, and keep the flat, compact look above. Inside the scope the page sits
+ * on a cool grey with white cards, so cards read without a shadow. */
+:root {
+  --surface-expressive-page: #f7f8fb;
+
+  /* Inverse surface: the one dark band a page uses for the thing to continue. */
+  --inverse: #0b1230;
+  --inverse-foreground: var(--pc-neutral-0);
+  --inverse-muted-foreground: #c5cbe3; /* 11.39:1 on --inverse */
+  --inverse-track: #252e57;
+  --inverse-border: #2a3360;
+
+  /* Identity palette: one hue per domain entity (a category, a team, a track),
+   * carried on every page that shows it. solid = fills and dots, tint = soft
+   * surfaces, ink = text on tint, foreground = text on solid. Every pair clears
+   * 4.5:1 (ink on tint, foreground on solid) and solid clears 3:1 on a card.
+   * An identity marks what a thing is; it is never decoration and never status. */
+  --identity-violet: #6d4aff;
+  --identity-violet-tint: #f1ecff;
+  --identity-violet-ink: #4c2fd6;
+  --identity-blue: #0b63ce;
+  --identity-blue-tint: #e3eefc;
+  --identity-blue-ink: #0a4fa6;
+  --identity-pink: #d6336c;
+  --identity-pink-tint: #fde8f0;
+  --identity-pink-ink: #a61e4d;
+  --identity-teal: #0b7a75;
+  --identity-teal-tint: #def5f2;
+  --identity-teal-ink: #0b5e5a;
+  --identity-sky: #0277b5;
+  --identity-sky-tint: #e0f2fe;
+  --identity-sky-ink: #075985;
+  --identity-amber: #b45309;
+  --identity-amber-tint: #fdf0d5;
+  --identity-amber-ink: #7a4a00;
+  --identity-green: #17804a;
+  --identity-green-tint: #e6f6ec;
+  --identity-green-ink: #17663a;
+  --identity-orange: #c2410c;
+  --identity-orange-tint: #ffedd5;
+  --identity-orange-ink: #9a3412;
+  --identity-on-solid: var(--pc-neutral-0);
+
+  /* The identity in effect: the brand until an element sets data-identity. */
+  --identity: var(--pc-blue-600);
+  --identity-tint: var(--pc-blue-100);
+  --identity-ink: var(--pc-blue-700);
+
+  /* Motion. Press is felt, hover is seen, enter happens once per mount. */
+  --ease-emphasized: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-press: 120ms;
+  --duration-hover: 180ms;
+  --duration-enter: 500ms;
+  --duration-fill: 900ms;
+  --stagger-step: 60ms;
+}
+
+.dark {
+  --surface-expressive-page: #0d0e0f;
+
+  --inverse: #141d45;
+  --inverse-foreground: #ffffff;
+  --inverse-muted-foreground: #c5cbe3;
+  --inverse-track: #2a3463;
+  --inverse-border: #323d70;
+
+  --identity-violet: #9c85ff;
+  --identity-violet-tint: #231b4d;
+  --identity-violet-ink: #d3c9ff;
+  --identity-blue: #5b9cf0;
+  --identity-blue-tint: #10264a;
+  --identity-blue-ink: #c4dcfb;
+  --identity-pink: #f06595;
+  --identity-pink-tint: #3d1324;
+  --identity-pink-ink: #fbc6d8;
+  --identity-teal: #2fb5ad;
+  --identity-teal-tint: #0d2e2c;
+  --identity-teal-ink: #b2ece7;
+  --identity-sky: #38b2f0;
+  --identity-sky-tint: #0b2a3d;
+  --identity-sky-ink: #bfe7fb;
+  --identity-amber: #e0a03a;
+  --identity-amber-tint: #3a2a0d;
+  --identity-amber-ink: #f8dcae;
+  --identity-green: #4cc47f;
+  --identity-green-tint: #0f2e1d;
+  --identity-green-ink: #bdebcf;
+  --identity-orange: #f08a4b;
+  --identity-orange-tint: #3d1f0d;
+  --identity-orange-ink: #fbd2b5;
+  --identity-on-solid: #0d0e0f;
+
+  --identity: var(--pc-blue-400);
+  --identity-tint: #17244a;
+  --identity-ink: #dce6ff;
+}
+
+[data-surface="expressive"] {
+  --background: var(--surface-expressive-page);
+  background-color: var(--background);
+}
+:root:not(.dark) [data-surface="expressive"],
+:root:not(.dark)[data-surface="expressive"] {
+  --card: var(--pc-neutral-0);
+  --popover: var(--pc-neutral-0);
+}
+
+[data-identity="violet"] {
+  --identity: var(--identity-violet);
+  --identity-tint: var(--identity-violet-tint);
+  --identity-ink: var(--identity-violet-ink);
+}
+[data-identity="blue"] {
+  --identity: var(--identity-blue);
+  --identity-tint: var(--identity-blue-tint);
+  --identity-ink: var(--identity-blue-ink);
+}
+[data-identity="pink"] {
+  --identity: var(--identity-pink);
+  --identity-tint: var(--identity-pink-tint);
+  --identity-ink: var(--identity-pink-ink);
+}
+[data-identity="teal"] {
+  --identity: var(--identity-teal);
+  --identity-tint: var(--identity-teal-tint);
+  --identity-ink: var(--identity-teal-ink);
+}
+[data-identity="sky"] {
+  --identity: var(--identity-sky);
+  --identity-tint: var(--identity-sky-tint);
+  --identity-ink: var(--identity-sky-ink);
+}
+[data-identity="amber"] {
+  --identity: var(--identity-amber);
+  --identity-tint: var(--identity-amber-tint);
+  --identity-ink: var(--identity-amber-ink);
+}
+[data-identity="green"] {
+  --identity: var(--identity-green);
+  --identity-tint: var(--identity-green-tint);
+  --identity-ink: var(--identity-green-ink);
+}
+[data-identity="orange"] {
+  --identity: var(--identity-orange);
+  --identity-tint: var(--identity-orange-tint);
+  --identity-ink: var(--identity-orange-ink);
+}
+
+@theme inline {
+  --color-inverse: var(--inverse);
+  --color-inverse-foreground: var(--inverse-foreground);
+  --color-inverse-muted-foreground: var(--inverse-muted-foreground);
+  --color-inverse-track: var(--inverse-track);
+  --color-inverse-border: var(--inverse-border);
+
+  --color-identity: var(--identity);
+  --color-identity-tint: var(--identity-tint);
+  --color-identity-ink: var(--identity-ink);
+  --color-identity-on-solid: var(--identity-on-solid);
+
+  /* Large radii for expressive cards and bands. New names, so rounded-2xl and
+   * rounded-3xl keep their Tailwind values. */
+  --radius-card: 1.125rem;
+  --radius-band: 1.5rem;
+
+  --ease-emphasized: var(--ease-emphasized);
+
+  --animate-rise: rise var(--duration-enter) var(--ease-emphasized)
+    calc(var(--stagger, 0) * var(--stagger-step)) both;
+  --animate-fill: fill-x var(--duration-fill) var(--ease-emphasized) 250ms both;
+  --animate-ring: ring-fill var(--duration-fill) var(--ease-emphasized) 250ms both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  @keyframes fill-x {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+  @keyframes ring-fill {
+    from {
+      stroke-dashoffset: var(--ring-circumference);
+    }
+  }
+}
+
+/* The one shadow in the system: the lift under an interactive card on hover.
+ * It is a real value, unlike the neutralised scale above, and it is drawn on a
+ * pseudo-element whose opacity transitions, so box-shadow itself never animates. */
+@theme {
+  --shadow-lift: 0 14px 30px -14px rgb(15 23 42 / 0.28);
+}

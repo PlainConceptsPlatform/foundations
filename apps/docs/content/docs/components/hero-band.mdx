@@ -1,0 +1,81 @@
+---
+title: "HeroBand"
+description: "The one focal block of a user page: what the person should continue, with a single action."
+---
+
+import { HeroBandDemo } from "@/components/previews/hero-band-demo"
+
+<ComponentPreview block>
+  <HeroBandDemo />
+</ComponentPreview>
+
+## When to use
+
+Use one hero band per page, at most, for the thing the person should do next (continue a path, open their group) or for the identity of a detail page. Do not use it as a banner for announcements or as a decoration.
+
+## Platform notes
+
+It belongs on user pages that opt in with `data-surface="expressive"`; admin and data-dense pages keep the flat look. `tone="inverse"` paints the dark inverse surface; `tone="identity"` paints the solid colour of the nearest `data-identity`, for the detail page of that entity. Keep one action in it and put a `ProgressRing` in `HeroBandAside` when there is progress to show. `HeroBandWatermark` takes a short numeral or letter and is hidden from assistive technology.
+
+## Install
+
+```bash
+pnpm add @plainconceptsplatform/ui-components
+```
+
+Import from the sub-path: `@plainconceptsplatform/ui-components/hero-band`.
+
+## Code
+
+```tsx
+import { Button } from "@plainconceptsplatform/ui-components/button";
+import {
+  HeroBand,
+  HeroBandAside,
+  HeroBandContent,
+  HeroBandDescription,
+  HeroBandEyebrow,
+  HeroBandTitle,
+  HeroBandWatermark,
+} from "@plainconceptsplatform/ui-components/hero-band";
+import { ProgressRing } from "@plainconceptsplatform/ui-components/progress-ring";
+
+export function HeroBandDemo() {
+  return (
+    <div data-surface="expressive" className="flex flex-col gap-6 rounded-lg p-6">
+      <HeroBand aria-label="Continue where you left off">
+        <ProgressRing value={60} label="60 percent done" />
+        <HeroBandContent>
+          <HeroBandEyebrow>Continue where you left off</HeroBandEyebrow>
+          <HeroBandTitle>Level 2 · Infrastructure</HeroBandTitle>
+          <HeroBandDescription>Step 4 of 5 is next · 4 resources left</HeroBandDescription>
+        </HeroBandContent>
+        <Button className="bg-inverse-foreground text-inverse hover:bg-inverse-foreground/90">
+          Continue
+        </Button>
+      </HeroBand>
+      <HeroBand tone="identity" data-identity="violet">
+        <HeroBandWatermark>2</HeroBandWatermark>
+        <HeroBandContent>
+          <HeroBandEyebrow>AI Engineering · Level 2</HeroBandEyebrow>
+          <HeroBandTitle>Infrastructure</HeroBandTitle>
+          <HeroBandDescription>5 steps · 10 resources · 3 of 5 steps done</HeroBandDescription>
+        </HeroBandContent>
+        <HeroBandAside>
+          <ProgressRing
+            value={60}
+            size={112}
+            thickness={10}
+            label="60 percent done"
+            className="[&_[data-slot=progress-ring-indicator]]:stroke-identity-on-solid"
+          />
+        </HeroBandAside>
+      </HeroBand>
+    </div>
+  );
+}
+```
+
+## Full API
+
+[`packages/ui-components` README](https://github.com/PlainConceptsPlatform/Foundations/blob/main/packages/ui-components/README.md)

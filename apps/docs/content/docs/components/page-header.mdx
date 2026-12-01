@@ -1,0 +1,61 @@
+---
+title: "PageHeader"
+description: "The top of a user page: a large title, a one-line subtitle and at most one primary action."
+---
+
+import { PageHeaderDemo } from "@/components/previews/page-header-demo"
+
+<ComponentPreview block>
+  <PageHeaderDemo />
+</ComponentPreview>
+
+## When to use
+
+Use it once per page, at the top, on every user page. The subtitle says in one sentence what the person can do here. Put a single primary action or a search field in `PageHeaderActions`; secondary actions belong next to the content they act on.
+
+## Platform notes
+
+It belongs on user pages that opt in with `data-surface="expressive"`; admin and data-dense pages keep the flat look. The title is an `h1` at 34px, bold, with tight tracking, so the page has one clear entry point. Title and subtitle are user-facing text: react-i18next keys, never literals in JSX.
+
+## Install
+
+```bash
+pnpm add @plainconceptsplatform/ui-components
+```
+
+Import from the sub-path: `@plainconceptsplatform/ui-components/page-header`.
+
+## Code
+
+```tsx
+import { Button } from "@plainconceptsplatform/ui-components/button";
+import {
+  PageHeader,
+  PageHeaderActions,
+  PageHeaderContent,
+  PageHeaderDescription,
+  PageHeaderTitle,
+} from "@plainconceptsplatform/ui-components/page-header";
+
+export function PageHeaderDemo() {
+  return (
+    <div data-surface="expressive" className="rounded-lg p-6">
+      <PageHeader>
+        <PageHeaderContent>
+          <PageHeaderTitle>Mentorships</PageHeaderTitle>
+          <PageHeaderDescription>
+            Small groups led by a mentor. Take a free place, or propose a group of your own.
+          </PageHeaderDescription>
+        </PageHeaderContent>
+        <PageHeaderActions>
+          <Button>Propose a group</Button>
+        </PageHeaderActions>
+      </PageHeader>
+    </div>
+  );
+}
+```
+
+## Full API
+
+[`packages/ui-components` README](https://github.com/PlainConceptsPlatform/Foundations/blob/main/packages/ui-components/README.md)
