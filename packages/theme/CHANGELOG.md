@@ -1,5 +1,11 @@
 # @plainconceptsplatform/ui-theme
 
+## 1.6.1
+
+### Patch Changes
+
+- First published version of the 1.6.0 changes below. 1.6.0 was never published, because its release build failed on docs pages whose previews landed in the next commit.
+
 ## 1.6.0
 
 ### Minor Changes
