@@ -1,5 +1,11 @@
 # Contributing
 
+## Issues, not pull requests
+
+This repository does not take pull requests. A pull request from a person is closed automatically.
+
+To report a bug or ask for a change, open an issue. Say what the problem or the idea is and why it matters. If you can, add a step-by-step plan of the change. Our team picks it up and makes the change.
+
 The foundation stays small on purpose. It owns the **theme, conventions, docs, and showcase**, and it **defines the platform contract** of the app family ("Platform family" in [`ai/ARCHITECTURE.md`](ai/ARCHITECTURE.md)). It ships no platform code: that reaches each family app as source from the [Kitchen-Sink](https://github.com/PlainConceptsPlatform/Kitchen-Sink) (internal: requires access to the PlainConceptsPlatform organisation) template, not as a package from here. That restraint is what makes it adoptable, so most good contributions here are subtractions, corrections, or a documented convention rather than new shared code.
 
 ## Local setup
