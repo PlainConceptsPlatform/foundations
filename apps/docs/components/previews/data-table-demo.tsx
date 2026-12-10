@@ -95,6 +95,7 @@ const columns: DataTableColumn<App>[] = [
     width: 110,
     render: (r) => r.stack,
     sortValue: (r) => r.stack,
+    filter: {},
   },
   {
     key: "team",
@@ -102,6 +103,7 @@ const columns: DataTableColumn<App>[] = [
     width: 120,
     render: (r) => r.team,
     sortValue: (r) => r.team,
+    filter: {},
   },
   {
     key: "description",
@@ -118,6 +120,7 @@ const columns: DataTableColumn<App>[] = [
       <Badge variant={r.status === "Active" ? "default" : "secondary"}>{r.status}</Badge>
     ),
     sortValue: (r) => r.status,
+    filter: {},
   },
 ];
 

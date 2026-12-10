@@ -3,8 +3,26 @@
 import type { ComponentType, DragEvent, ReactNode } from "react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { cn } from "../lib/utils";
+import { ActiveFilters } from "./active-filters";
+import {
+  type DataTableFilterSlots,
+  type DataTableFilterTexts,
+  FilterPopover,
+  defaultFilterTexts,
+} from "./filter-popover";
+import {
+  type ColumnFilter,
+  type ColumnFilters,
+  activeFilterKeys,
+  filterOptionsOf,
+  filterRows,
+  isColumnFilterable,
+  withColumnFilter,
+} from "./filter-state";
 import { type SortState, isColumnSortable, nextSort } from "./sort-state";
 
+export type { DataTableFilterSlots, DataTableFilterTexts } from "./filter-popover";
+export type { ColumnFilter, ColumnFilters, FilterOption } from "./filter-state";
 export type { SortOrder, SortState } from "./sort-state";
 
 /** A value the table can order and group by. */
@@ -30,6 +48,8 @@ export type DataTableColumn<T> = {
   groupable?: boolean;
   /** Whether the column is visible by default. Default true. */
   defaultVisible?: boolean;
+  /** A multi-select filter in the header. On the client, `options` default to the distinct values of `value`, `groupValue` or `sortValue`. With `manualFiltering`, give `options`. */
+  filter?: ColumnFilter<T>;
 };
 
 /** Slot components the consumer must provide. Each maps to a shadcn/ui or equivalent primitive.
@@ -80,7 +100,7 @@ export type DataTableSlots = {
     onCheckedChange: () => void;
     onSelect: (e: Event) => void;
   }>;
-};
+} & Partial<DataTableFilterSlots>;
 
 /** Localised strings the consumer must provide. */
 export type DataTableTexts = {
@@ -106,6 +126,8 @@ export type DataTableTexts = {
   columnGrouping: string;
   /** e.g. "Drag to resize column" — tooltip for the resize handle. Optional. */
   resizeColumn?: string;
+  /** Strings for the header filters. Each one falls back to English. */
+  filter?: Partial<DataTableFilterTexts>;
 };
 
 /** Icon components the consumer must provide. */
@@ -123,6 +145,8 @@ export type DataTableIcons = {
   IconColumns: ComponentType<{ className?: string }>;
   /** Close / remove icon. */
   IconX: ComponentType<{ className?: string }>;
+  /** Funnel shown on filterable headers. Required when a column has `filter`. */
+  IconFilter?: ComponentType<{ className?: string }>;
 };
 
 export type DataTableProps<T> = {
@@ -141,6 +165,14 @@ export type DataTableProps<T> = {
   onSortChange?: (sort: SortState | null) => void;
   /** The rows arrive sorted by the server, so the table never reorders them. */
   manualSorting?: boolean;
+  /** Filters applied before the first render, when the table owns them. */
+  defaultFilters?: ColumnFilters;
+  /** Controlled filters: column key to the selected option values. Pass it with `onFiltersChange` when the parent owns them, for example to send them to the server. */
+  filters?: ColumnFilters;
+  /** Called when a header filter is applied or cleared, with every active filter. */
+  onFiltersChange?: (filters: ColumnFilters) => void;
+  /** The rows arrive filtered by the server, so the table never filters them. */
+  manualFiltering?: boolean;
   defaultGroupBy?: string[];
   /** Show the drag-to-group bar. Default true. */
   enableGrouping?: boolean;
@@ -232,6 +264,10 @@ export function DataTable<T>(props: DataTableProps<T>) {
     sort: controlledSort,
     onSortChange,
     manualSorting = false,
+    defaultFilters,
+    filters: controlledFilters,
+    onFiltersChange,
+    manualFiltering = false,
     defaultGroupBy,
     enableGrouping = true,
     slots,
@@ -261,7 +297,14 @@ export function DataTable<T>(props: DataTableProps<T>) {
     IconChevronDown,
     IconColumns,
     IconX,
+    IconFilter,
   } = icons;
+  const filterTexts = { ...defaultFilterTexts, ...texts.filter };
+  const { Popover, PopoverTrigger, PopoverContent, Checkbox, Input } = slots;
+  const filterSlots =
+    Popover && PopoverTrigger && PopoverContent && Checkbox && Input && IconFilter
+      ? { Popover, PopoverTrigger, PopoverContent, Checkbox, Input }
+      : null;
 
   const colByKey = useMemo(() => new Map(columns.map((c) => [c.key, c])), [columns]);
 
@@ -279,6 +322,10 @@ export function DataTable<T>(props: DataTableProps<T>) {
 
   const [uncontrolledSort, setUncontrolledSort] = useState<SortState | null>(defaultSort ?? null);
   const sort = controlledSort === undefined ? uncontrolledSort : controlledSort;
+  const [uncontrolledFilters, setUncontrolledFilters] = useState<ColumnFilters>(
+    defaultFilters ?? {},
+  );
+  const filters = controlledFilters ?? uncontrolledFilters;
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
   const [dragKey, setDragKey] = useState<string | null>(null);
   const [dragOverKey, setDragOverKey] = useState<string | null>(null);
@@ -310,15 +357,35 @@ export function DataTable<T>(props: DataTableProps<T>) {
     return v == null ? "" : String(v);
   }, []);
 
+  const filteredRows = useMemo(
+    () => (manualFiltering ? rows : filterRows(rows, columns, filters)),
+    [rows, columns, filters, manualFiltering],
+  );
+
   const sortedRows = useMemo(() => {
-    if (!sort || manualSorting) return rows;
+    if (!sort || manualSorting) return filteredRows;
     const col = colByKey.get(sort.by);
-    if (!col?.sortValue) return rows;
+    if (!col?.sortValue) return filteredRows;
     const accessor = col.sortValue;
     const dir = sort.order === "asc" ? 1 : -1;
     // Array.prototype.sort is stable, so equal rows keep the incoming order.
-    return [...rows].sort((a, b) => compareValues(accessor(a), accessor(b)) * dir);
-  }, [rows, sort, colByKey, manualSorting]);
+    return [...filteredRows].sort((a, b) => compareValues(accessor(a), accessor(b)) * dir);
+  }, [filteredRows, sort, colByKey, manualSorting]);
+
+  const optionsOf = useCallback(
+    (key: string) => {
+      const col = colByKey.get(key);
+      return col ? filterOptionsOf(col, rows) : [];
+    },
+    [colByKey, rows],
+  );
+  const activeFilters = activeFilterKeys(filters).filter((k) => colByKey.get(k)?.filter);
+  const setFilters = (next: ColumnFilters) => {
+    if (controlledFilters === undefined) setUncontrolledFilters(next);
+    onFiltersChange?.(next);
+  };
+  const applyFilter = (key: string, values: string[]) =>
+    setFilters(withColumnFilter(filters, key, values));
 
   const onHeaderSortClick = (col: DataTableColumn<T>) => {
     if (!isColumnSortable(col, manualSorting)) return;
@@ -563,12 +630,27 @@ export function DataTable<T>(props: DataTableProps<T>) {
         />
       </div>
 
+      {filterSlots && (
+        <ActiveFilters
+          keys={activeFilters}
+          filters={filters}
+          labelOf={groupLabelOf}
+          optionsOf={optionsOf}
+          onRemove={(k) => applyFilter(k, [])}
+          onClearAll={() => setFilters({})}
+          Button={Button}
+          IconX={IconX}
+          texts={filterTexts}
+        />
+      )}
+
       <Table className="table-fixed" {...{ style: { minWidth: minTableWidth } }}>
         <TableHeader>
           <TableRow className="hover:bg-transparent">
             {visibleColumns.map((c) => {
               const sortable = isColumnSortable(c, manualSorting);
               const active = sort?.by === c.key;
+              const filterable = filterSlots != null && isColumnFilterable(c, manualFiltering);
               // Last column flexes to fill leftover space, so it has no fixed
               // width and no resize handle.
               const isLast = c.key === lastColumnKey;
@@ -602,30 +684,51 @@ export function DataTable<T>(props: DataTableProps<T>) {
                   {...thDragProps(c)}
                   {...thDropProps(c)}
                 >
-                  {sortable ? (
-                    <button
-                      type="button"
-                      className="group/sort inline-flex max-w-full items-center gap-1 truncate border-0 bg-transparent p-0 font-medium text-inherit hover:text-foreground"
-                      style={{ textAlign: c.align ?? "left" }}
-                      onClick={() => onHeaderSortClick(c)}
-                    >
-                      <span className="truncate">{c.label}</span>
-                      {active && sort.order === "asc" ? (
-                        <IconSortAscending className="size-4 shrink-0 text-primary" />
-                      ) : (
-                        <IconSortDescending
-                          className={cn(
-                            "size-4 shrink-0 transition-colors motion-reduce:transition-none",
-                            active
-                              ? "text-primary"
-                              : "text-muted-foreground/50 group-hover/sort:text-muted-foreground",
-                          )}
-                        />
-                      )}
-                    </button>
-                  ) : (
-                    <span className="block truncate">{c.label}</span>
-                  )}
+                  <span
+                    className={cn(
+                      "flex max-w-full items-center gap-1",
+                      c.align === "right" && "justify-end",
+                      c.align === "center" && "justify-center",
+                    )}
+                  >
+                    {sortable ? (
+                      <button
+                        type="button"
+                        className="group/sort inline-flex max-w-full items-center gap-1 truncate border-0 bg-transparent p-0 font-medium text-inherit hover:text-foreground"
+                        style={{ textAlign: c.align ?? "left" }}
+                        onClick={() => onHeaderSortClick(c)}
+                      >
+                        <span className="truncate">{c.label}</span>
+                        {active && sort.order === "asc" ? (
+                          <IconSortAscending className="size-4 shrink-0 text-primary" />
+                        ) : (
+                          <IconSortDescending
+                            className={cn(
+                              "size-4 shrink-0 transition-colors motion-reduce:transition-none",
+                              active
+                                ? "text-primary"
+                                : "text-muted-foreground/50 group-hover/sort:text-muted-foreground",
+                            )}
+                          />
+                        )}
+                      </button>
+                    ) : (
+                      <span className="block truncate">{c.label}</span>
+                    )}
+                    {filterable && filterSlots && IconFilter && (
+                      <FilterPopover
+                        columnKey={c.key}
+                        label={c.label}
+                        options={optionsOf(c.key)}
+                        selected={filters[c.key] ?? []}
+                        onApply={(values) => applyFilter(c.key, values)}
+                        slots={filterSlots}
+                        Button={Button}
+                        texts={filterTexts}
+                        IconFilter={IconFilter}
+                      />
+                    )}
+                  </span>
                   {/* Drag-to-resize handle on the right edge of the header.
                       Not rendered on the last (flexible) column. */}
                   {!isLast && (
@@ -736,7 +839,7 @@ export function DataTable<T>(props: DataTableProps<T>) {
               </TableRow>
             );
           })}
-          {rows.length === 0 && (
+          {sortedRows.length === 0 && (
             <TableRow>
               <TableCell colSpan={fullColSpan}>
                 <div className="flex items-center justify-center py-8 text-sm text-muted-foreground">

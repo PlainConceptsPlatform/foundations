@@ -7,9 +7,10 @@ import {
   type DataTableTexts,
   DataTable as PackageDataTable,
 } from "@plainconceptsplatform/ui-components/data-table";
-import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, Columns3, X } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, Columns3, Filter, X } from "lucide-react";
 
 import { Button } from "@plainconceptsplatform/ui-components/button";
+import { Checkbox } from "@plainconceptsplatform/ui-components/checkbox";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -18,6 +19,12 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@plainconceptsplatform/ui-components/dropdown-menu";
+import { Input } from "@plainconceptsplatform/ui-components/input";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@plainconceptsplatform/ui-components/popover";
 import {
   Table,
   TableBody,
@@ -43,6 +50,11 @@ const slots = {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuCheckboxItem,
+  Popover,
+  PopoverTrigger,
+  PopoverContent,
+  Checkbox,
+  Input,
 } as DataTableSlots;
 
 // English texts (the docs site is English-only).
@@ -68,10 +80,12 @@ const icons: DataTableIcons = {
   IconChevronDown: ({ size }) => <ChevronDown size={size} />,
   IconColumns: ({ className }) => <Columns3 className={className} />,
   IconX: ({ className }) => <X className={className} />,
+  IconFilter: ({ className }) => <Filter className={className} />,
 };
 
 // Re-export the types so consuming code can import from here.
 export type {
+  ColumnFilters,
   DataTableColumn,
   SortOrder,
   SortState,

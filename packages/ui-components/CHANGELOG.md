@@ -1,5 +1,15 @@
 # @plainconceptsplatform/ui-components
 
+## 1.15.0
+
+### Minor Changes
+
+- `DataTable` filters from the column headers in the same way as the Capacity tool. A column with `filter` shows a funnel next to its title. The funnel opens a list of options with checkboxes, Clear and Apply, and a search box when there are more than eight options. Every header filter is multi-select: a row stays when it matches any selected value of every filtered column. The funnel is in the primary colour while its filter is on, and each active filter shows as a chip above the table with a button to remove it and a "Clear filters" button. The chip also shows when the column is hidden.
+- `DataTable` can filter on the server. `filters` and `onFiltersChange` let the page keep the filters, and `manualFiltering` tells the table that the rows arrive filtered. With `manualFiltering`, a column is filterable only when its `filter` has `options`, because the API decides what it can filter and the options must not come from one page of rows. Use this for paged lists instead of a select above the table for each column.
+- New optional slots `Popover`, `PopoverTrigger`, `PopoverContent`, `Checkbox` and `Input`, a new optional icon `IconFilter`, and new optional texts under `texts.filter`, with English defaults.
+
+  Migration notes: none are required. A table without the new slots and icon shows no funnel and works as before.
+
 ## 1.14.0
 
 ### Minor Changes

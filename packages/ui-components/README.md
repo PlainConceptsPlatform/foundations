@@ -8,7 +8,7 @@ Shared React components for Platform frontend apps: the themed shadcn/ui compone
   - Install `radix-ui` and `lucide-react` with the package. Some components need one more library, which is an optional peer dependency. Install it only if you import that component: `command` needs `cmdk`, `drawer` needs `vaul`, `carousel` needs `embla-carousel-react`, `calendar` needs `react-day-picker`, `chart` needs `recharts`, `input-otp` needs `input-otp`, `resizable` needs `react-resizable-panels`, `toast` needs `@radix-ui/react-toast`, and `message-scroller` needs `@shadcn/react`.
 
 - `PlainLogo`: responsive brand logo that uses CSS container queries (no JavaScript) to show the biggest mark that fits its parent. Text follows `currentColor` (adapts to light/dark); the brand mark stays blue.
-- `DataTable`: generic table with click-to-sort, drag-to-group, and column reorder/show-hide. It owns the logic and DOM structure and takes *slots* for every piece of UI that varies between apps (your Button, Table, icons, and translated strings), so it carries no shadcn, i18n, or icon dependency of its own.
+- `DataTable`: generic table with click-to-sort, multi-select header filters, drag-to-group, and column reorder/show-hide. It owns the logic and DOM structure and takes *slots* for every piece of UI that varies between apps (your Button, Table, icons, and translated strings), so it carries no shadcn, i18n, or icon dependency of its own.
 
 ## Quick start (consume in your Next.js app)
 
@@ -49,7 +49,7 @@ The logo fills its parent and swaps: icon under ~190px, wordmark up to ~460px, f
 | Component | Import | Description |
 |---|---|---|
 | `PlainLogo` | `@plainconceptsplatform/ui-components` or `@plainconceptsplatform/ui-components/plain-logo` | Responsive brand logo with CSS container queries |
-| `DataTable` | `@plainconceptsplatform/ui-components/data-table` | Sortable, groupable table with column reorder/show-hide |
+| `DataTable` | `@plainconceptsplatform/ui-components/data-table` | Sortable, filterable, groupable table with column reorder/show-hide |
 | `Tour` | `@plainconceptsplatform/ui-components/tour` | One-time guided tour that spotlights `data-tour` anchors, with themed popover, progress and `requestTour(id)` to retake it |
 | `FeatureFlagsAdmin`, `FeatureProvider`, `useFeature`, `FeatureGate`, `FeatureGuard` | `@plainconceptsplatform/ui-components/feature-flags` | Section feature flags: the provider and hooks that fail closed, a gate and a not-found route guard, and the administration table. No fetching and no i18n: the app passes the list, its not-found page and every string |
 | `SegmentedControl` | `@plainconceptsplatform/ui-components/segmented-control` | Controlled one-of-N segmented selector with icon or text options, generic over your value union |
@@ -78,6 +78,37 @@ const projects = useQuery({
   }}
 />;
 ```
+
+### Filter a `DataTable` from the headers
+
+Give a column `filter` and the header shows a funnel. The funnel opens a multi-select list. Every header filter is multi-select. Each active filter also shows as a chip above the table, so a filter on a hidden column is never invisible. Pass the `Popover`, `PopoverTrigger`, `PopoverContent`, `Checkbox` and `Input` slots and the `IconFilter` icon.
+
+On the client, the options are the distinct values of the column. For a paged list, filter on the server: keep the filters in the page, send them with the page request, set `manualFiltering`, and give each column its `options` from the API.
+
+```tsx
+const [filters, setFilters] = useState<ColumnFilters>({});
+const projects = useQuery({
+  queryKey: ["projects", page, filters],
+  queryFn: () => api.listProjects({ page, owners: filters.owner }),
+});
+
+<DataTable
+  tableId="projects"
+  rows={projects.data?.items ?? []}
+  rowKey={(p) => p.id}
+  columns={[
+    { key: "owner", label: "Owner", render: (p) => p.owner.name, filter: { options: owners } },
+  ]}
+  manualFiltering
+  filters={filters}
+  onFiltersChange={(next) => {
+    setFilters(next);
+    setPage(1);
+  }}
+/>;
+```
+
+Keep a filter above the table only when it is not a column, for example a year, a search box or a toggle.
 
 `DataTable`, `Tour` and the feature flag pieces are client components with hooks, so they are available only from their sub-paths — importing them from the package root would break Next.js server components.
 
