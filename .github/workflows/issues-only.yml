@@ -2,7 +2,8 @@ name: Issues only
 
 # This repository takes issues, not pull requests. A pull request from a person is closed
 # right away, with a note that asks for an issue. Pull requests from bots (Dependabot and
-# the agent bots) stay open. The job checks out nothing and runs no code of the pull request.
+# the agent bots) and from people with admin rights on this repository stay open. The job
+# checks out nothing and runs no code of the pull request.
 # It uses pull_request, not pull_request_target, which GitHub blocks on public repositories.
 # Only collaborators can open a pull request here, so the token can write. A pull request
 # from a fork gets a read-only token and stays open: close it by hand.
@@ -23,10 +24,16 @@ jobs:
       - name: Close the pull request with a note
         env:
           GH_TOKEN: ${{ github.token }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
           GH_REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           SERVER_URL: ${{ github.server_url }}
         run: |
+          permission=$(gh api "repos/${GH_REPO}/collaborators/${AUTHOR}/permission" --jq .permission || echo none)
+          if [ "$permission" = admin ]; then
+            echo "Author has admin rights. The pull request stays open."
+            exit 0
+          fi
           cat > note.md <<NOTE
           Thank you for this pull request. This repository does not take pull requests, so it was closed automatically.
 
