@@ -8,6 +8,7 @@ const platform = [
   "changelog",
   "cookie-consent",
   "data-table",
+  "document-text-preview",
   "feature-flags",
   "lib",
   "plain-logo",

@@ -1,5 +1,14 @@
 # @plainconceptsplatform/ui-components
 
+## 1.16.0
+
+### Minor Changes
+
+- New `DocumentTextPreview` component, on its own sub-path: `import { DocumentTextPreview } from "@plainconceptsplatform/ui-components/document-text-preview"`. It shows the text of one document and scrolls a highlighted passage into view. The text comes from the `loadText` prop, so the component has no API client and no data-fetching library. The passage comes from character offsets, or from a clause reference or a text snippet that the component searches for.
+- The component uses theme tokens only (`bg-card`, `border-border`, `text-muted-foreground`, `bg-warning`, `text-destructive`) and adds no peer dependency. Its texts come from an optional `texts` prop with English defaults.
+
+  Migration notes: none are required. This release adds a component and changes nothing that exists.
+
 ## 1.15.0
 
 ### Minor Changes

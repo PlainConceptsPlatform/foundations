@@ -190,6 +190,18 @@ export const COMPONENTS = {
     group: "platform",
     handwritten: true,
   },
+  "document-text-preview": {
+    title: "Document Text Preview",
+    description: "The text of one document with a highlighted passage that scrolls into view.",
+    demo: "DocumentTextPreviewDemo",
+    block: true,
+    source: "package",
+    group: "platform",
+    whenToUse:
+      "Use it when a person must check a passage in the text of a document, for example the clause that an analysis cites. It shows text only. For the original file (PDF or Word), use a file viewer.",
+    platformNotes:
+      "The component gets its text from the `loadText` prop, so it has no API client and no data-fetching library. The caller removes sensitive content before it returns the text. The passage comes from character offsets into the shown text. If the offsets are not valid, the component searches for the `text` snippet and then for the `clauseRef`. A new `documentId` loads a new document and ignores a late answer for the old one. Pass `texts` for any language other than English, and `describeError` to map a failed load to a message.",
+  },
   tour: {
     title: "Tour",
     description: "A guided, one-time tour that spotlights parts of the page.",
