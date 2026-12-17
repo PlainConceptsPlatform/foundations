@@ -1,0 +1,107 @@
+---
+title: Theme preference
+description: The shared pc-theme cookie that lets every Platform app follow the user's light, dark or system choice.
+---
+
+Each app keeps its own `localStorage` key for the theme, and `localStorage` is not shared between subdomains, so a user who picks dark in one app gets light in the next. This page defines one shared cookie that every app reads and writes. It is a **convention**: there is no package to install, and apps adopt it themselves.
+
+## The contract
+
+The same in every app.
+
+| Item | Value |
+|---|---|
+| Cookie name | `pc-theme` |
+| Values | `light`, `dark` or `system`. Anything else is ignored. |
+| Attributes | `Domain=.plainconcepts.com; Path=/; Max-Age=31536000; SameSite=Lax; Secure` |
+| `HttpOnly` | Not set, because the pre-paint script must read the cookie. |
+| Content | A preference only. No personal data. |
+
+Behaviour:
+
+1. **Read order before first paint:** the `pc-theme` cookie, then the app's existing `localStorage` key, then `system`.
+2. **Write on change:** when the user changes the theme, write the cookie and the app's own `localStorage` key.
+3. **Re-read on return:** re-read the cookie on `visibilitychange` and `focus`, so a change made in another app is picked up when the user comes back to this one.
+
+## Pre-paint snippet
+
+Run this before the first paint so the page never flashes the wrong theme. Serve it as an **external script file** (for example `/theme-init.js`) loaded in `<head>`, so the app's content security policy does not need `unsafe-inline` or a nonce. Replace `STORAGE_KEY` with the app's existing key.
+
+```js
+(function () {
+  var STORAGE_KEY = "theme";
+  var valid = { light: 1, dark: 1, system: 1 };
+
+  function readCookie() {
+    var m = document.cookie.match(/(?:^|;\s*)pc-theme=([^;]*)/);
+    return m && valid[m[1]] ? m[1] : null;
+  }
+
+  function readStorage() {
+    try {
+      var v = localStorage.getItem(STORAGE_KEY);
+      return v && valid[v] ? v : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function apply() {
+    var pref = readCookie() || readStorage() || "system";
+    var dark =
+      pref === "dark" ||
+      (pref === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.classList.toggle("dark", dark);
+  }
+
+  apply();
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) apply();
+  });
+  addEventListener("focus", apply);
+})();
+```
+
+The theme package toggles `class="dark"` on `<html>`, which is what `apply` does.
+
+## Write helper
+
+Call this from the theme toggle. It writes the cookie and the app's own key, then applies the result.
+
+```ts
+export type ThemePreference = "light" | "dark" | "system";
+
+const COOKIE = "pc-theme";
+const STORAGE_KEY = "theme"; // the app's existing key
+const ONE_YEAR = 60 * 60 * 24 * 365;
+
+export function setThemePreference(pref: ThemePreference): void {
+  document.cookie = [
+    `${COOKIE}=${pref}`,
+    "Domain=.plainconcepts.com",
+    "Path=/",
+    `Max-Age=${ONE_YEAR}`,
+    "SameSite=Lax",
+    "Secure",
+  ].join("; ");
+
+  try {
+    localStorage.setItem(STORAGE_KEY, pref);
+  } catch {
+    // Storage can be unavailable (private mode); the cookie still carries the choice.
+  }
+
+  const dark =
+    pref === "dark" ||
+    (pref === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.classList.toggle("dark", dark);
+}
+```
+
+The `Domain` attribute only takes effect on `plainconcepts.com` and its subdomains. On `localhost` the browser rejects the cookie, so the app falls back to its own storage key during local development.
+
+## Why a convention and not a package
+
+The [bar for shared code](/docs/contributing#the-bar-for-shared-code) is that the same real requirement has appeared in multiple apps, and that bar is not met for the code itself: it is about thirty lines and each app wires it to its own toggle and storage key. What does have to be shared is the **contract**, because a cookie name or attribute that differs between apps breaks the feature. So the contract lives here and the code stays in each app.
+
+If the copies start to drift, promote the snippet and the helper into a package then, deliberately and with a review.
