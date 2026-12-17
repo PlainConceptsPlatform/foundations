@@ -1,6 +1,6 @@
 {
   "name": "@plainconceptsplatform/ui-components",
-  "version": "1.16.0",
+  "version": "1.17.0",
   "description": "Shared React components for Platform frontend apps: the Platform components and the themed shadcn/ui set.",
   "type": "module",
   "license": "MIT",
@@ -30,6 +30,11 @@
       "types": "./dist/document-text-preview/document-text-preview.d.ts",
       "import": "./dist/document-text-preview/document-text-preview.js",
       "default": "./src/document-text-preview/document-text-preview.tsx"
+    },
+    "./document-library": {
+      "types": "./dist/document-library/index.d.ts",
+      "import": "./dist/document-library/index.js",
+      "default": "./src/document-library/index.ts"
     },
     "./changelog": {
       "types": "./dist/changelog/changelog.d.ts",
