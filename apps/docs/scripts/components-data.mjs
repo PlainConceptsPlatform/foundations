@@ -190,6 +190,19 @@ export const COMPONENTS = {
     group: "platform",
     handwritten: true,
   },
+  "document-library": {
+    title: "Document Library",
+    description:
+      "A folder tree, a filtered list and an approval column for documents, in the page or in a side panel.",
+    demo: "DocumentLibraryDemo",
+    block: true,
+    source: "package",
+    group: "platform",
+    whenToUse:
+      "Use it when an app must show the documents of another app, with the same folders, filters and approval status. Use `DocumentLibraryFlyout` to open the same library in a side panel from any page. It lists documents and opens them. Editing stays in the app that owns the document.",
+    platformNotes:
+      "The component gets its data from the `source` prop (`loadFolders` and `loadDocuments`), so it has no API client and no data-fetching library. `mode` is `view` or `manage`: `view` hides every create and change action. `rootPath` limits the tree and the list to one subtree, and is sent to `loadDocuments` so the server can enforce it. `resolveEdit` decides where a document is edited: `local` calls `onEdit`, `external` shows a link to the app that owns it. The component only hides buttons. The server must check the permissions of every call. `DocumentLibraryFlyout` renders nothing when `allowed` is `false`, so pass the result of the permission check of the host app. Pass `texts` for any language other than English.",
+  },
   "document-text-preview": {
     title: "Document Text Preview",
     description: "The text of one document with a highlighted passage that scrolls into view.",

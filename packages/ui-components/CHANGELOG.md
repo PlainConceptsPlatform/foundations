@@ -1,5 +1,16 @@
 # @plainconceptsplatform/ui-components
 
+## 1.17.0
+
+### Minor Changes
+
+- New `DocumentLibrary` component, on its own sub-path: `import { DocumentLibrary } from "@plainconceptsplatform/ui-components/document-library"`. It shows a folder tree with counts, a search box, filters for type, status and approval, quick chips, sortable columns, an approval column with approver initials and a lock marker, and paging. The data comes from a `source` adapter (`loadFolders`, `loadDocuments`), so the component has no API client and no data-fetching library.
+- Each app configures it: `mode` (`view` hides every create and change action, `manage` shows New document, Register and New folder and row selection), `showFolders`, `rootPath` (the tree and the list only show that subtree), `columns` and `filters`. `resolveEdit` says where a document is edited: `local` calls `onEdit`, `external` shows a link that opens the app that owns the document.
+- New `DocumentLibraryFlyout` on the same sub-path. It opens the library in a side panel from any page, and renders nothing when `allowed` is `false`.
+- The components use theme tokens only and add no peer dependency. Their texts come from an optional `texts` prop with English defaults.
+
+  Migration notes: none are required. This release adds components and changes nothing that exists.
+
 ## 1.16.0
 
 ### Minor Changes
