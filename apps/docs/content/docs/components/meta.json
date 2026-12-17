@@ -6,6 +6,7 @@
     "app-layout",
     "app-sidebar",
     "changelog",
+    "document-text-preview",
     "tour",
     "data-table",
     "feature-flags",
