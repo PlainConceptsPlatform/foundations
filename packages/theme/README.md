@@ -69,6 +69,7 @@ The logo uses CSS container queries (no JavaScript) to swap between icon, wordma
 - **Never hardcode colors/spacing**, use the semantic tokens (`bg-primary`, `text-muted-foreground`, ...).
 - **Icons: Lucide** (`lucide-react`), the shadcn default.
 - Dark mode: toggle `class="dark"` on `<html>`.
+- Sharing the theme choice across apps: follow the [`pc-theme` cookie convention](../../apps/docs/content/docs/theme-preference.mdx) (contract, pre-paint snippet and write helper).
 
 ## Consistency model
 
