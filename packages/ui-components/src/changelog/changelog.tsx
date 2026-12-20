@@ -6,6 +6,8 @@ import data from "./data.json";
 import type { ChangelogEntry, ChangelogEntryType, ChangelogProps } from "./types";
 
 export type { ChangelogEntry, ChangelogEntryType, ChangelogProps };
+export type { ChangelogUnread, ChangelogUnreadOptions } from "./use-changelog-unread";
+export { useChangelogUnread } from "./use-changelog-unread";
 
 const TYPE_BADGE_CLASS: Record<ChangelogEntryType, string> = {
   feature: "bg-success/15 text-success border-success/30",
@@ -23,6 +25,7 @@ export function Changelog(props: ChangelogProps) {
     formatDate,
     open: openProp,
     onOpenChange,
+    unreadCount = 0,
   } = props;
 
   const {
@@ -50,6 +53,10 @@ export function Changelog(props: ChangelogProps) {
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
   );
 
+  const hasUnread = unreadCount > 0;
+  const unreadLabel = hasUnread ? (texts.unread?.(unreadCount) ?? `${unreadCount} new`) : undefined;
+  const triggerLabel = unreadLabel ? `${texts.trigger}, ${unreadLabel}` : texts.trigger;
+
   const ScrollWrapper = ScrollArea ?? "div";
 
   const Header = DialogHeader ?? "div";
@@ -59,9 +66,16 @@ export function Changelog(props: ChangelogProps) {
   return (
     <>
       {Button && (
-        <Button variant="ghost" size="sm" onClick={() => setOpen(true)} aria-label={texts.trigger}>
+        <Button variant="ghost" size="sm" onClick={() => setOpen(true)} aria-label={triggerLabel}>
           <IconSparkles className="size-4" />
           {texts.trigger}
+          {hasUnread && (
+            <span
+              aria-hidden="true"
+              data-slot="changelog-unread"
+              className="size-2 shrink-0 rounded-full bg-primary"
+            />
+          )}
         </Button>
       )}
 

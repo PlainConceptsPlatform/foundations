@@ -1,5 +1,14 @@
 # @plainconceptsplatform/ui-components
 
+## 1.18.0
+
+### Minor Changes
+
+- New `useChangelogUnread` hook on the changelog sub-path: `import { useChangelogUnread } from "@plainconceptsplatform/ui-components/changelog"`. `useChangelogUnread(entries, { storageKey })` returns `unreadCount`, `hasUnread` and `markAllSeen`. It keeps the ids of the seen entries in `localStorage` under `storageKey`. On the first visit every entry is unread, and entries that a new version adds are unread until the next `markAllSeen`. A storage failure does not throw: the hook keeps the seen set in memory. The hook reads storage after the first render, so it is safe for a server render.
+- `Changelog` takes an optional `unreadCount` prop. When it is more than 0 and the `Button` slot is passed, the trigger shows a small `bg-primary` dot, and its accessible name adds the text from the new optional `texts.unread` (default `` `${count} new` ``).
+
+  Migration notes: none are required. Without `unreadCount`, `Changelog` works as before.
+
 ## 1.17.0
 
 ### Minor Changes

@@ -1,6 +1,6 @@
 "use client";
 
-import { Changelog } from "@plainconceptsplatform/ui-components/changelog";
+import { Changelog, useChangelogUnread } from "@plainconceptsplatform/ui-components/changelog";
 import type { ChangelogEntry } from "@plainconceptsplatform/ui-components/changelog";
 import { format } from "date-fns";
 import { Sparkles } from "lucide-react";
@@ -112,6 +112,13 @@ function parseInline(text: string): React.ReactNode[] {
 
 export function ChangelogDemo() {
   const [open, setOpen] = React.useState(false);
+  const { unreadCount, markAllSeen } = useChangelogUnread(DEMO_ENTRIES, {
+    storageKey: "docs:changelog-demo",
+  });
+  const handleOpenChange = (next: boolean) => {
+    setOpen(next);
+    if (next) markAllSeen();
+  };
 
   return (
     <div className="w-full">
@@ -136,12 +143,14 @@ export function ChangelogDemo() {
               bugfix: "Bugfix",
               improvement: "Improvement",
             },
+            unread: (count) => `${count} new`,
           }}
           icons={{ IconSparkles: Sparkles }}
           renderMarkdown={(md) => <SimpleMarkdown md={md} />}
           formatDate={(d) => format(new Date(d), "MMM d, yyyy")}
+          unreadCount={unreadCount}
           open={open}
-          onOpenChange={setOpen}
+          onOpenChange={handleOpenChange}
         />
       </div>
       <pre className="mt-4 overflow-x-auto rounded-md border border-border bg-muted/50 p-3 text-xs">
