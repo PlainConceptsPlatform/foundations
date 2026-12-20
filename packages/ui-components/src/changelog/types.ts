@@ -29,6 +29,7 @@ export type ChangelogTexts = {
   description: string;
   noEntries: string;
   typeLabels: Record<ChangelogEntryType, string>;
+  unread?: (count: number) => string;
 };
 
 export type ChangelogIcons = {
@@ -42,6 +43,7 @@ export type ChangelogProps = {
   icons: ChangelogIcons;
   renderMarkdown: (md: string) => ReactNode;
   formatDate: (date: string) => string;
+  unreadCount?: number;
 } & (
   | { open?: undefined; onOpenChange?: (open: boolean) => void }
   | { open: boolean; onOpenChange: (open: boolean) => void }

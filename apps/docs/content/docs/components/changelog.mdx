@@ -29,6 +29,28 @@ The `renderMarkdown` slot lets each app decide how rich the entry bodies are: `r
 
 State is **controllable**: pass `open` + `onOpenChange` for full control (e.g. when wiring to a sidebar button), or leave them unset for uncontrolled internal state driven by the trigger button. An uncontrolled render without a `Button` slot is inert by design. Passing `open` without `onOpenChange` is a type error: a controlled dialog nobody can close.
 
+## Unread indicator
+
+The trigger can show a dot when there are entries that the user did not see. The `useChangelogUnread` hook keeps the ids of the seen entries in `localStorage` under the `storageKey` that you give, and returns `unreadCount`, `hasUnread` and `markAllSeen`. On the first visit, every entry is unread. When a new version ships new entries, only those entries are unread. If the browser blocks storage, the hook keeps the seen set in memory for the page load and does not throw. The hook reads storage after the first render, so a server render shows no dot.
+
+Pass `unreadCount` to `Changelog` and call `markAllSeen` when the dialog opens. When `unreadCount` is more than 0 and the `Button` slot is passed, the trigger shows a dot in `bg-primary`, and its accessible name adds the text from `texts.unread`. The default is `"3 new"` in English. Without `unreadCount`, the component works as before.
+
+```tsx
+import { Changelog, useChangelogUnread } from "@plainconceptsplatform/ui-components/changelog";
+
+const { unreadCount, markAllSeen } = useChangelogUnread(entries, { storageKey: "my-app:changelog" });
+
+<Changelog
+  entries={entries}
+  unreadCount={unreadCount}
+  texts={{ ...texts, unread: (count) => t("changelog.unread", { count }) }}
+  onOpenChange={(open) => open && markAllSeen()}
+  {...rest}
+/>
+```
+
+Use a `storageKey` that is unique to the app, so two apps on the same origin do not share the seen set.
+
 ## Install
 
 ```bash
